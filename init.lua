@@ -96,7 +96,9 @@ do
   -- See `:help mapleader`
   --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
   vim.g.mapleader = ' '
-  vim.g.maplocalleader = ' '
+  -- Comma, not space: Conjure's localleader maps (sf, ss, tn, gd…) would shadow
+  -- the <leader> Telescope/test/git maps in Clojure buffers. Costs `,` (reverse f/t).
+  vim.g.maplocalleader = ','
 
   -- Set to true if you have a Nerd Font installed and selected in the terminal
   vim.g.have_nerd_font = true
