@@ -3,7 +3,11 @@
 vim.pack.add { { src = 'https://github.com/catppuccin/nvim', name = 'catppuccin' } }
 
 require('catppuccin').setup {
-  flavour = 'mocha', -- latte, frappe, macchiato, mocha
+  flavour = 'auto', -- latte, frappe, macchiato, mocha
+  background = { -- :h background
+    light = 'latte',
+    dark = 'mocha',
+  },
   show_end_of_buffer = false,
   auto_integrations = true,
   integrations = { rainbow_delimiters = true },
