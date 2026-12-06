@@ -14,6 +14,14 @@ require('neo-tree').setup {
     width = 35, -- default is 40
   },
   filesystem = {
+    -- Show dotfiles normally, and gitignored files dimmed rather than hidden.
+    -- `H` still toggles the dimmed ones off if the tree gets noisy.
+    filtered_items = {
+      visible = true,
+      hide_dotfiles = false,
+      hide_gitignored = true, -- with visible = true this means "dim"
+      never_show = { '.DS_Store', '.git' },
+    },
     window = {
       mappings = {
         ['\\'] = 'close_window',

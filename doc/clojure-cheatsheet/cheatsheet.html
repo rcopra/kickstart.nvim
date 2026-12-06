@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Render: bin in README next to this file. ?theme=light for the light version. -->
+<style>
+  @font-face { font-family: Fira; src: url("file:///Users/rick/Library/Fonts/FiraCodeNerdFontMono-Regular.ttf"); }
+  @font-face { font-family: Fira; font-weight: 600; src: url("file:///Users/rick/Library/Fonts/FiraCodeNerdFontMono-SemiBold.ttf"); }
+  :root {
+    --bg: #16181d; --card: #1e2128; --line: #2c313a; --fg: #c9ced8; --dim: #7d8594;
+    --key: #e8eaef; --keybg: #2a2f39;
+    --eval: #7aa2f7; --ig: #e0af68; --test: #9ece6a; --res: #bb9af7; --edit: #f7768e; --conn: #7dcfff;
+  }
+  body.light {
+    --bg: #f4f5f7; --card: #ffffff; --line: #e1e4ea; --fg: #3a4050; --dim: #7a8292;
+    --key: #1d2330; --keybg: #eceef3;
+    --eval: #2f5fd0; --ig: #a86b00; --test: #3d7f1f; --res: #7a4fc9; --edit: #c8324e; --conn: #1a7fa3;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Fira, monospace; font-size: 13.5px; background: var(--bg); color: var(--fg);
+         width: 860px; padding: 22px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+  h1 { font-size: 19px; font-weight: 600; color: var(--key); }
+  header span { color: var(--dim); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 14px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+            padding: 12px 14px 10px; border-top: 3px solid var(--c); }
+  h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+       color: var(--c); margin-bottom: 8px; }
+  .row { display: grid; grid-template-columns: 112px 1fr; gap: 10px; padding: 3.5px 0;
+         border-bottom: 1px dashed var(--line); line-height: 1.35; }
+  .row.wide { grid-template-columns: 1fr; }
+  .row:last-child { border-bottom: 0; }
+  .k { white-space: nowrap; }
+  kbd { font-family: inherit; font-weight: 600; color: var(--key); background: var(--keybg);
+        border-radius: 4px; padding: 1px 5px; font-size: 12.5px; }
+  .hl { box-shadow: inset 0 0 0 1.5px var(--dim); }
+  .top kbd { box-shadow: inset 0 0 0 1.5px var(--c); }
+  em { font-style: normal; color: var(--dim); }
+  footer { margin-top: 14px; color: var(--dim); font-size: 12px; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Clojure · Conjure · paredit</h1>
+  <span><kbd>,</kbd> localleader &nbsp; <kbd>␣</kbd> leader &nbsp; <kbd class="hl">,xx</kbd> most used</span>
+</header>
+
+<div class="grid">
+<div class="col">
+  <section style="--c: var(--eval)">
+    <h2>Evaluate</h2>
+    <div class="row top"><span class="k"><kbd>,er</kbd></span><span>top form · inside <em>(comment …)</em> the form in it</span></div>
+    <div class="row top"><span class="k"><kbd>,ee</kbd></span><span>innermost form under cursor <em>(on <b>)</b> = form it closes)</em></span></div>
+    <div class="row"><span class="k"><kbd>,ew</kbd></span><span>word under cursor</span></div>
+    <div class="row"><span class="k"><kbd>,ef</kbd></span><span>load whole file</span></div>
+    <div class="row"><span class="k"><kbd>,E</kbd>+motion</span><span>eval motion · visual: selection</span></div>
+    <div class="row"><span class="k"><kbd>,ep</kbd></span><span>re-run previous eval</span></div>
+    <div class="row"><span class="k"><kbd>,ecr</kbd> <kbd>,ece</kbd></span><span>eval + insert <em>;; =&gt;</em> result</span></div>
+    <div class="row"><span class="k"><kbd>,e!</kbd></span><span>replace form with result</span></div>
+    <div class="row"><span class="k"><kbd>,ei</kbd></span><span>interrupt running eval</span></div>
+  </section>
+
+  <section style="--c: var(--ig)">
+    <h2>Integrant · user ns</h2>
+    <div class="row top"><span class="k"><kbd>,ir</kbd></span><span>save all → <em>(reset)</em></span></div>
+    <div class="row"><span class="k"><kbd>,iR</kbd></span><span>save all → <em>(reset-all)</em></span></div>
+    <div class="row"><span class="k"><kbd>,ig</kbd> <kbd>,ih</kbd></span><span><em>(go)</em> · <em>(halt)</em></span></div>
+  </section>
+
+  <section style="--c: var(--test)">
+    <h2>Tests · in REPL</h2>
+    <div class="row"><span class="k"><kbd>,tc</kbd> <kbd>␣tn</kbd></span><span>test under cursor</span></div>
+    <div class="row top"><span class="k"><kbd>,tn</kbd> <kbd>␣tf</kbd></span><span>namespace (+ its -test ns)</span></div>
+    <div class="row"><span class="k"><kbd>,ta</kbd> <kbd>␣ts</kbd></span><span>all loaded tests</span></div>
+  </section>
+
+
+  <section style="--c: var(--conn)">
+    <h2>Connection</h2>
+    <div class="row"><span class="k"><kbd>,cf</kbd> <kbd>,cd</kbd></span><span>reconnect · disconnect</span></div>
+    <div class="row wide"><span><kbd>:ConjureConnect 7889</kbd> <em>7888 user · 7889 content</em></span></div>
+  </section>
+</div>
+
+<div class="col">
+  <section style="--c: var(--res)">
+    <h2>Results · docs · errors</h2>
+    <div class="row top"><span class="k"><kbd>,lv</kbd> <kbd>,ls</kbd></span><span>log in vsplit / split</span></div>
+    <div class="row"><span class="k"><kbd>,lg</kbd> <kbd>,lq</kbd></span><span>toggle log · close log windows</span></div>
+    <div class="row top"><span class="k"><kbd>,ve</kbd></span><span>last exception + stacktrace</span></div>
+    <div class="row"><span class="k"><kbd>,v1</kbd></span><span>last result <em>*1</em></span></div>
+    <div class="row"><span class="k"><kbd>"cp</kbd></span><span>paste last result</span></div>
+    <div class="row"><span class="k"><kbd>K</kbd> <kbd>,K</kbd></span><span>docs: LSP · REPL</span></div>
+    <div class="row"><span class="k"><kbd>,gd</kbd></span><span>definition via REPL <em>(libs too)</em></span></div>
+  </section>
+
+  <section style="--c: var(--edit)">
+    <h2>Structural edit · paredit</h2>
+    <div class="row top"><span class="k"><kbd>&gt;)</kbd> <kbd>&lt;)</kbd></span><span>slurp / barf forwards</span></div>
+    <div class="row"><span class="k"><kbd>&lt;(</kbd> <kbd>&gt;(</kbd></span><span>slurp / barf backwards</span></div>
+    <div class="row top"><span class="k"><kbd>&gt;e</kbd> <kbd>&lt;e</kbd></span><span>drag element right / left</span></div>
+    <div class="row"><span class="k"><kbd>&gt;f</kbd> <kbd>&lt;f</kbd></span><span>drag form right / left</span></div>
+    <div class="row"><span class="k"><kbd>&gt;p</kbd> <kbd>&lt;p</kbd></span><span>drag pair <em>(map k/v, let)</em></span></div>
+    <div class="row top"><span class="k"><kbd>,o</kbd> <kbd>,O</kbd></span><span>raise form / element</span></div>
+    <div class="row"><span class="k"><kbd>,@</kbd></span><span>splice <em>(unwrap parens)</em></span></div>
+    <div class="row"><span class="k"><kbd>W</kbd> <kbd>B</kbd> <kbd>E</kbd> <kbd>gE</kbd></span><span>move by element</span></div>
+    <div class="row"><span class="k"><kbd>(</kbd> <kbd>)</kbd></span><span>start / end of parent form</span></div>
+    <div class="row top"><span class="k"><kbd>af</kbd> <kbd>if</kbd></span><span>form textobj <em>daf yif</em></span></div>
+    <div class="row"><span class="k"><kbd>aF</kbd> <kbd>iF</kbd></span><span>top-level form textobj</span></div>
+    <div class="row"><span class="k"><kbd>ae</kbd> <kbd>ie</kbd></span><span>element textobj</span></div>
+  </section>
+
+</div>
+</div>
+
+<footer><span>forgot one? press <kbd>,</kbd> and wait</span><span>:ConjureSchool</span></footer>
+<script>if (location.search.includes('light')) document.body.classList.add('light')</script>
+</body>
+</html>

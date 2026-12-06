@@ -671,6 +671,24 @@ do
   vim.keymap.set('n', '<leader>sh', builtin.help_tags, { desc = '[S]earch [H]elp' })
   vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = '[S]earch [K]eymaps' })
   vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = '[S]earch [F]iles' })
+  -- Also gitignored files (.env, secrets.edn, CLAUDE.md…), minus build output and caches
+  vim.keymap.set('n', '<leader>sF', function()
+    builtin.find_files {
+      prompt_title = 'Find Files (incl. ignored)',
+      find_command = {
+        'rg', '--files', '--hidden', '--no-ignore',
+        '--glob', '!**/.git/*',
+        '--glob', '!**/node_modules/*',
+        '--glob', '!**/target/*',
+        '--glob', '!**/.data/*',
+        '--glob', '!**/.cpcache/*',
+        '--glob', '!**/.lsp/.cache/*',
+        '--glob', '!**/.clj-kondo/.cache/*',
+        '--glob', '!**/.idea/*',
+        '--glob', '!**/.DS_Store',
+      },
+    }
+  end, { desc = '[S]earch all [F]iles, incl. ignored' })
   vim.keymap.set('n', '<leader>ss', builtin.builtin, { desc = '[S]earch [S]elect Telescope' })
   vim.keymap.set({ 'n', 'v' }, '<leader>sw', builtin.grep_string, { desc = '[S]earch current [W]ord' })
   vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = '[S]earch by [G]rep' })
