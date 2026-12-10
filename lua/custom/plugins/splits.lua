@@ -18,9 +18,9 @@ vim.keymap.set('n', '<M-Down>', splits.move_cursor_down, { desc = 'Move to lower
 vim.keymap.set('n', '<M-Up>', splits.move_cursor_up, { desc = 'Move to upper split/pane' })
 vim.keymap.set('n', '<M-Right>', splits.move_cursor_right, { desc = 'Move to right split/pane' })
 
--- Alt+h/j/k/l: one-modifier chord for the Svalboard; Rex forwards these the
--- same way as Alt+arrows.
-vim.keymap.set('n', '<M-h>', splits.move_cursor_left, { desc = 'Move to left split/pane' })
-vim.keymap.set('n', '<M-j>', splits.move_cursor_down, { desc = 'Move to lower split/pane' })
-vim.keymap.set('n', '<M-k>', splits.move_cursor_up, { desc = 'Move to upper split/pane' })
-vim.keymap.set('n', '<M-l>', splits.move_cursor_right, { desc = 'Move to right split/pane' })
+-- Alt+N/E/U/I (Colemak left/down/up/right): one-modifier chord for the
+-- Svalboard; Rex forwards these the same way as Alt+arrows.
+vim.keymap.set('n', '<M-n>', splits.move_cursor_left, { desc = 'Move to left split/pane' })
+vim.keymap.set('n', '<M-e>', splits.move_cursor_down, { desc = 'Move to lower split/pane' })
+vim.keymap.set('n', '<M-u>', splits.move_cursor_up, { desc = 'Move to upper split/pane' })
+vim.keymap.set('n', '<M-i>', splits.move_cursor_right, { desc = 'Move to right split/pane' })
